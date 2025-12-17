@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles for luxury aesthetic */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-brand-charcoal text-brand-cream antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-charcoal;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-smoke/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-smoke;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-brand-gold/30 text-brand-cream;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6;
+  }
+
+  .page-padding {
+    @apply pt-24 pb-16;
+  }
+
+  /* Luxury text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-gold via-brand-cream to-brand-gold bg-clip-text text-transparent;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  /* Animated underline */
+  .link-underline {
+    @apply relative;
+  }
+
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-brand-gold transition-all duration-300;
+  }
+
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Calendar styling overrides */
+@layer utilities {
+  .rdp {
+    --rdp-cell-size: 40px;
+    --rdp-accent-color: theme('colors.brand.gold');
+    --rdp-background-color: theme('colors.brand.graphite');
+  }
+
+  .rdp-months {
+    justify-content: center;
+  }
+}
+
+/* Smooth image loading */
+@layer utilities {
+  .image-loading {
+    @apply bg-brand-graphite animate-pulse;
+  }
+}
